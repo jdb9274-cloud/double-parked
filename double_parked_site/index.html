@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<!-- saved from url=(0051)file:///Users/jackb/Downloads/double_parked_16.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Double Parked</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --offwhite: #f2ede6;
+    --yellow: #f5c518;
+    --gray: #8a8a8a;
+    --lightgray: #e0dbd3;
+    --red: #c0392b;
+  }
+
+  body {
+    background: var(--black);
+    color: var(--offwhite);
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+    background: var(--black);
+  }
+
+  .hero-photo-slot {
+    position: absolute;
+    inset: 0;
+    background: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .hero-photo-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.55;
+  }
+
+  .hero-photo-slot .upload-hint {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: #555;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .hero-photo-slot .upload-hint svg {
+    opacity: 0.4;
+  }
+
+  .hero-photo-slot input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-photo-slot:hover .upload-hint { color: #888; }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 860px;
+  }
+
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 12vw, 140px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--offwhite);
+    margin-bottom: 24px;
+  }
+
+  .hero h1 span {
+    color: var(--yellow);
+  }
+
+  .hero-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--gray);
+    max-width: 480px;
+    line-height: 1.5;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    right: 40px;
+    z-index: 2;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #444;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: #444;
+  }
+
+  /* ARTICLE BODY */
+  .article {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  /* HOOK */
+  .hook {
+    margin-bottom: 80px;
+  }
+
+  .hook p {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    line-height: 1.7;
+    color: var(--offwhite);
+    margin-bottom: 1.4em;
+  }
+
+  .hook p.bold-open {
+    font-size: 26px;
+    font-weight: 700;
+    font-style: normal;
+    color: #fff;
+  }
+
+  .pull-quote {
+    border-left: 3px solid var(--yellow);
+    padding: 8px 0 8px 28px;
+    margin: 48px 0;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--offwhite);
+  }
+
+  /* DIVIDER */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 64px 0;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #222;
+  }
+
+  .divider span {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #444;
+  }
+
+  /* TIMESTAMP BLOCKS */
+  .timestamp-block {
+    margin-bottom: 100px;
+  }
+
+  .timestamp-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    color: var(--yellow);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .timestamp-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 32px;
+  }
+
+  /* PHOTO SLOT (inline) */
+  .photo-slot {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: #141414;
+    border: 1px dashed #2a2a2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    margin-bottom: 24px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .photo-slot:hover { border-color: #444; }
+
+  .photo-slot img {
+    position: absolute;
+    display: none;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-drag: none;
+    max-width: none;
+    max-height: none;
+  }
+
+  .photo-slot img.loaded { display: block; }
+  .photo-slot img.dragging { cursor: grabbing; }
+
+  /* Drag hint tooltip */
+  .drag-hint {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0,0,0,0.6);
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 4px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 5;
+  }
+
+  .photo-slot:hover .drag-hint { opacity: 1; }
+
+  .photo-slot .slot-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: #333;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    pointer-events: none;
+  }
+
+  .photo-slot:hover .slot-hint { color: #555; }
+
+  .photo-slot input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  .photo-caption {
+    font-size: 12px;
+    color: var(--gray);
+    letter-spacing: 0.05em;
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+
+  .photo-caption[contenteditable]:focus {
+    outline: none;
+    color: var(--offwhite);
+  }
+
+  /* BODY TEXT */
+  .body-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    line-height: 1.85;
+    color: #c8c2b8;
+  }
+
+  .body-text[contenteditable]:focus {
+    outline: none;
+    color: var(--offwhite);
+  }
+
+  .body-text p { margin-bottom: 1.4em; }
+
+  /* QUOTE INLINE */
+  .inline-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--offwhite);
+  }
+
+  /* ADD BLOCK BUTTON */
+  .add-block-btn {
+    background: transparent;
+    border: none;
+    color: #1e1e1e;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin: 20px auto;
+    display: block;
+    font-family: 'Inter', sans-serif;
+    transition: color 0.2s;
+    padding: 8px;
+  }
+
+  /* SPINNING TRUCK */
+  .truck-widget {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    width: 420px;
+    height: 280px;
+    perspective: 1200px;
+  }
+
+  .truck-inner {
+    width: 100%;
+    height: 100%;
+    animation: spin360 10s linear infinite;
+    opacity: 0.95;
+    transform-style: preserve-3d;
+  }
+
+  @keyframes spin360 {
+    0%   { transform: rotateY(0deg); }
+    100% { transform: rotateY(360deg); }
+  }
+
+  .add-block-btn:hover {
+    color: #3a3a3a;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid #1a1a1a;
+    padding: 40px;
+    text-align: center;
+    font-size: 12px;
+    color: #333;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* EDIT MODE INDICATOR */
+  [contenteditable] {
+    cursor: text;
+    border-radius: 2px;
+    transition: background 0.15s;
+  }
+  [contenteditable]:hover { background: rgba(255,255,255,0.03); }
+  [contenteditable]:focus { background: rgba(255,255,255,0.05); }
+
+  /* TIMESTAMP COUNTER */
+  #timestamps-container .timestamp-block:first-child .timestamp-label { color: var(--yellow); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" style="background: #0a0a0a; justify-content: flex-end; align-items: flex-start; padding-top: 60px;">
+
+  <div class="hero-photo-slot" id="heroPhotoSlot" style="position:absolute; inset:0; z-index:0;">
+    <img id="heroImg" src="images/photo_00.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.55; display: block;">
+    <div class="upload-hint" id="uploadHint" style="display: none;">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle>
+        <polyline points="21 15 16 10 5 21"></polyline>
+      </svg>
+      <span>Click to add cover photo</span>
+    </div>
+    <input type="file" accept="image/*" onchange="loadHeroPhoto(this)">
+  </div>
+
+  <div class="hero-content" style="position:relative; z-index:2;">
+    <p class="eyebrow" contenteditable="true">A Journalism Story &nbsp;·&nbsp; New York City</p>
+    <h1 contenteditable="true">DOUBLE<br><span>PARKED</span></h1>
+    <p class="hero-sub" contenteditable="true"><span style="color: rgb(255, 255, 0); white-space: pre-wrap;">A day in the life of New York City's delivery drivers — told by someone who had no idea what he was getting into.</span></p>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+
+  <!-- REAL SPINNING TRUCK PHOTO -->
+  <div style="position:absolute; top:20px; right:24px; z-index:10; width:220px; height:130px; perspective:800px;">
+    <div style="width:100%; height:100%; animation:spin360 10s linear infinite; transform-style:preserve-3d; border-radius:8px; overflow:hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.6);">
+      <img src="images/photo_01.png" style="width:100%; height:100%; object-fit:cover; border-radius:8px;" alt="NYC graffiti truck">
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLE -->
+<main class="article">
+
+  <!-- HOOK -->
+  <section class="hook">
+    <div class="body-text" contenteditable="true">
+      <p>Growing up in Los Angeles. I thought I knew what New York City would be like.</p>
+      <p>I didn't know anything.</p>
+      <p>It's 6:00 am in the morning. I'm standing outside Green Leaf Cafe, a bodega in Manhattan. Not sure if I'm still dreaming or not. I take out my notepad and pen. The streets are empty. It was calm before the storm.</p>
+      <p>The small Manhattan street became fully occupied by the truck. The truck's engine pollutes the street's noise as it turns the corner. The driver parks without any dilemma and hops out. Brainer, the 32 year old is in his element. He's what's called a "swing driver" — he has no assigned truck, or route. Every morning he shows up and is given new routes. Each day it's different neighborhoods and different chaos. Every single day.</p>
+    </div>
+
+    <div class="pull-quote" contenteditable="true">
+      "That's probably what makes it more interesting. Difficult too. Because you go somewhere different that you don't know."
+    </div>
+
+    <div class="body-text" contenteditable="true">
+      <p>He is always thinking three stops ahead.</p>
+      <p>I try to make an initial introduction but Brainer is in a flow state.</p>
+    </div>
+
+    <div class="pull-quote" contenteditable="true">
+      "The first thing about this job is you have to always be aware of your station. People say, oh, you just drive. Nah. Your eyes are open, your brain is active all day, every day. That's why it's so tiring."
+    </div>
+
+    <div class="body-text" contenteditable="true">
+      <p>He woke up at two in the morning. He won't eat until the work is done. He'll walk 20,000 steps today carrying cases of drinks through the sticky streets of Manhattan, and nobody on those streets gives him a second look.</p>
+      <p>To him, this is just his Thursday.</p>
+      <p>To me, it was the most eventful day I'd ever seen.</p>
+    </div>
+  </section>
+
+  <div class="divider"><span contenteditable="true">The Shift Begins</span></div>
+
+  <!-- TIMESTAMPS CONTAINER -->
+  <div id="timestamps-container">
+
+    <!-- TIMESTAMP 1 -->
+    <div class="timestamp-block">
+      <div class="timestamp-label" contenteditable="true"><strong>E. 34th Street. 6:47 AM.</strong></div>
+      <div class="timestamp-title" contenteditable="true"><span style="letter-spacing: 1.98px;">The city is awake.</span></div>
+
+      <div class="photo-slot" onclick="triggerUpload(this)">
+        <img src="images/photo_02.jpg" alt="" class="loaded" style="width: 640px; height: auto; left: 0px; top: 0px;">
+        <div class="slot-hint" style="display: none;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>Add photo</span>
+        </div>
+        <div class="drag-hint">drag to reposition</div>
+        <input type="file" accept="image/*" onchange="loadPhoto(this)" onclick="event.stopPropagation()">
+      </div>
+      <p class="photo-caption" contenteditable="true"><br></p>
+
+      <div class="body-text" contenteditable="true">
+        <p class="font-claude-response-body break-words whitespace-normal">Brainer is crossing the intersection at East 34th with his dolly stacked high it. He was a wizard with his dolly. Boxes of Harmless Harvest coconut water, one on top of the other, balanced against his body with one hand. Headphones in. Eyes locked on his stop. He's got 4 second's left to make the cross walk.</p><p></p><p class="font-claude-response-body break-words whitespace-normal"><em>"You have to be quick when you do this kind of work,"</em> he told me earlier. <em>"Here in the city. You got to be quick."</em></p>
+      </div>
+    </div>
+
+    <!-- TIMESTAMP 2 -->
+    <div class="timestamp-block">
+      <div class="timestamp-label" contenteditable="true">Greenleaf Gourmet. 6:33 AM</div>
+      <div class="timestamp-title" contenteditable="true">First stop. First problem.</div>
+
+      <div class="photo-slot" onclick="triggerUpload(this)">
+        <img src="images/photo_03.jpg" alt="" class="loaded" style="width: 640px; height: auto; left: 0px; top: 0px;">
+        <div class="slot-hint" style="display: none;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>Add photo</span>
+        </div>
+        <div class="drag-hint">drag to reposition</div>
+        <input type="file" accept="image/*" onchange="loadPhoto(this)" onclick="event.stopPropagation()">
+      </div>
+      <p class="photo-caption" contenteditable="true"><br></p>
+
+      <div class="body-text" contenteditable="true">
+        <p>After unloading, Brainer is standing at the back counter of the bodega awating payment. The owner is multitasking, mixing a bowl of macarioni salad food and throiwing down cash.&nbsp;</p><p>Brainer is watching every bill hit the table. She hesitates. He waits.</p><p class="font-claude-response-body break-words whitespace-normal">This is how every stop goes. Deliver the product, collect the money, verify it's real, move on. 20 more stops after this one.</p><p class="font-claude-response-body break-words whitespace-normal"><em>"It's your responsibility to make sure the money that you're getting is legit,"</em> he told me earlier. <em>"If it's counterfeit that's on you."</em></p>
+      </div>
+    </div>
+
+  <div class="timestamp-block">
+      <div class="timestamp-label" contenteditable="true">Kips bay. 6:44 AM</div>
+      <div class="timestamp-title" contenteditable="true"><br></div>
+
+      <div class="photo-slot" onclick="triggerUpload(this)">
+        <img src="images/photo_04.jpg" alt="" class="loaded" style="width: 640px; height: auto; left: 0px; top: 0px;">
+        <div class="slot-hint" style="display: none;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>Add photo</span>
+        </div>
+        <div class="drag-hint">drag to reposition</div>
+        <input type="file" accept="image/*" onchange="loadPhoto(this)" onclick="event.stopPropagation()">
+      </div>
+      <p class="photo-caption" contenteditable="true"><br></p>
+
+      <div class="body-text" contenteditable="true">
+        <p class="font-claude-response-body break-words whitespace-normal">I saw it before Brainer did.</p><p class="font-claude-response-body break-words whitespace-normal">The NYPD Traffic car unit 7442&nbsp; pulling up, lights already on, parked directly behind the truck like it had been waiting for us. I didn't say anything. I didn't know the protocol. I just watched.</p><p class="font-claude-response-body break-words whitespace-normal">Brainer didn't panic. He'd seen this before. He'd seen this a hundred times before.</p><p class="font-claude-response-body break-words whitespace-normal">This is the part of the job that doesn't show up in the job description. The city needs its shelves stocked but it also needs its streets clear. There is nowhere to park a delivery truck in Manhattan. There is no loading zone that is ever actually open. So you park wherever you can. You move as fast as you can. And you hope.</p><p class="font-claude-response-body break-words whitespace-normal"><em>"In the city you got to be quick,"</em> Brainer had told me that morning. <em>"Theres A lot of cops when they work on 8th Avenue by Madison Square Garden they ticket everything, bro. They ticket it in a heartbeat."</em></p><p class="font-claude-response-body break-words whitespace-normal">This was the first NYPD Traffic car I saw that day.</p><p class="font-claude-response-body break-words whitespace-normal">It would not be the last.</p>
+      </div>
+    </div><div class="timestamp-block">
+      <div class="timestamp-label" contenteditable="true">Outside westside market. 7:35 AM.</div>
+      <div class="timestamp-title" contenteditable="true"><span style="letter-spacing: 1.98px;">LoaDING UP</span></div>
+
+      <div class="photo-slot" onclick="triggerUpload(this)">
+        <img src="images/photo_05.jpg" alt="" class="loaded" style="width: 640px; height: auto; left: 0px; top: -26.5px;">
+        <div class="slot-hint" style="display: none;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>Add photo</span>
+        </div>
+        <div class="drag-hint">drag to reposition</div>
+        <input type="file" accept="image/*" onchange="loadPhoto(this)" onclick="event.stopPropagation()">
+      </div>
+      <p class="photo-caption" contenteditable="true"><br></p>
+
+      <div class="body-text" contenteditable="true">
+        <p class="font-claude-response-body break-words whitespace-normal">A pallet wrapped in plastic cold brew coffee, eggs, milk hanging off the edge of the lift gate on a yellow electric pallet jack. One wrong move and its over.</p><p class="font-claude-response-body break-words whitespace-normal">Brainer doesn't look down.</p><p class="font-claude-response-body break-words whitespace-normal"><em>"Electric pallet jacks reduced injuries,"</em> he mentioned, like that was the reassuring to me standing below him.&nbsp;</p><p></p><p class="font-claude-response-body break-words whitespace-normal">The jack holds. He's done this a thousand times.</p>
+      </div>
+    </div><div class="timestamp-block">
+      <div class="timestamp-label" contenteditable="true">Outside westside market. 7:45 am</div>
+      <div class="timestamp-title" contenteditable="true"><br></div>
+
+      <div class="photo-slot" onclick="triggerUpload(this)">
+        <img src="images/photo_06.jpg" alt="" class="loaded" style="width: 640px; height: auto; left: 0px; top: -26.5px;">
+        <div class="slot-hint" style="display: none;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>Add photo</span>
+        </div>
+        <div class="drag-hint">drag to reposition</div>
+        <input type="file" accept="image/*" onchange="loadPhoto(this)" onclick="event.stopPropagation()">
+      </div>
+      <p class="photo-caption" contenteditable="true"><br></p>
+
+      <div class="body-text" contenteditable="true">
+        <p class="font-claude-response-body break-words whitespace-normal">Brainer breaks down right there on the sidewalk. Harmless Harvest, eggs, kombucha, cold brew spread on the sidewalk. Brainer is sorting through it with his gloves on, stacking that dolly to the max.</p><p class="font-claude-response-body break-words whitespace-normal">The manager leans out and yells something in Spanish. "Go through the side entrance!"</p><p class="font-claude-response-body break-words whitespace-normal">Brainer doesn't look up.</p><p class="font-claude-response-body break-words whitespace-normal"><em>"You have to remain cool while doing all this shit,"</em> he told me. But cool doesn't mean obedient. He knows how he works. He knows what's faster. The manager goes back inside.</p><p></p><p class="font-claude-response-body break-words whitespace-normal">New York keeps moving behind him.</p>
+      </div>
+    </div><div class="timestamp-block">
+      <div class="timestamp-label" contenteditable="true">Outside westside market. 7:47 am</div>
+      <div class="timestamp-title" contenteditable="true"><br></div>
+
+      <div class="photo-slot" onclick="triggerUpload(this)">
+        <img src="images/photo_07.jpg" alt="" class="loaded" style="width: 640px; height: auto; left: 0px; top: 0px;">
+        <div class="slot-hint" style="display: none;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>Add photo</span>
+        </div>
+        <div class="drag-hint">drag to reposition</div>
+        <input type="file" accept="image/*" onchange="loadPhoto(this)" onclick="event.stopPropagation()">
+      </div>
+      <p class="photo-caption" contenteditable="true"><br></p>
+
+      <div class="body-text" contenteditable="true">
+        <p class="font-claude-response-body break-words whitespace-normal">Moving into the front entrance with a dolly Stacked taller than his head right on the sidewalk, weaving between restaurant umbrellas and morning foot traffic like it's nothing.</p><p class="font-claude-response-body break-words whitespace-normal">Brainer doesn't look up.</p>
+      </div>
+    </div><div class="timestamp-block">
+      <div class="timestamp-label" contenteditable="true">Inside westside market. 7:53 am</div>
+      <div class="timestamp-title" contenteditable="true"><br></div>
+
+      <div class="photo-slot" onclick="triggerUpload(this)">
+        <img src="images/photo_08.jpg" alt="" class="loaded" style="width: 640px; height: auto; left: 0px; top: 0px;">
+        <div class="slot-hint" style="display: none;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>Add photo</span>
+        </div>
+        <div class="drag-hint">drag to reposition</div>
+        <input type="file" accept="image/*" onchange="loadPhoto(this)" onclick="event.stopPropagation()">
+      </div>
+      <p class="photo-caption" contenteditable="true"><br></p>
+
+      <div class="body-text" contenteditable="true">
+        <p class="font-claude-response-body break-words whitespace-normal">Load sheet in hand l, Brainer does one final scan of the shelf before he walks out. Every item accounted for. No money, no leaving.</p><p class="font-claude-response-body break-words whitespace-normal"><em>"Sometimes you gotta know what you're bringing in 'cause these guys are smart. They're gonna play you."</em></p><p>
+
+</p><p class="font-claude-response-body break-words whitespace-normal">Next stop.</p>
+      </div>
+    </div><div class="timestamp-block">
+      <div class="timestamp-label" contenteditable="true">Midtown, in the cab. 8:41 am</div>
+      <div class="timestamp-title" contenteditable="true">Heavy foot trafic</div>
+
+      <div class="photo-slot" onclick="triggerUpload(this)">
+        <img src="images/photo_09.jpg" alt="" class="loaded" style="width: 640px; height: auto; left: 0px; top: 0px;">
+        <div class="slot-hint" style="display: none;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>Add photo</span>
+        </div>
+        <div class="drag-hint">drag to reposition</div>
+        <input type="file" accept="image/*" onchange="loadPhoto(this)" onclick="event.stopPropagation()">
+      </div>
+      <p class="photo-caption" contenteditable="true"><br></p>
+
+      <div class="body-text" contenteditable="true">
+        <p class="font-claude-response-body break-words whitespace-normal">This is the view Brainer stares at all day. A bunch of people on their phones, in their suits, in their own world. An NYPD officer in a yellow vest standing right in the middle of it doing crowd control. Nobody moving for the truck.</p><p>
+
+
+</p><p class="font-claude-response-body break-words whitespace-normal">The city is fully awake now. Which means his job just got twice as hard.</p>
+      </div>
+    </div><div class="timestamp-block">
+      <div class="timestamp-label" contenteditable="true">Kips bay. 9:01 AM</div>
+      <div class="timestamp-title" contenteditable="true">Another block. Another cop</div>
+
+      <div class="photo-slot" onclick="triggerUpload(this)">
+        <img src="images/photo_10.jpg" alt="" class="loaded" style="width: 640px; height: auto; left: 0px; top: 0px;">
+        <div class="slot-hint" style="display: none;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>Add photo</span>
+        </div>
+        <div class="drag-hint">drag to reposition</div>
+        <input type="file" accept="image/*" onchange="loadPhoto(this)" onclick="event.stopPropagation()">
+      </div>
+      <p class="photo-caption" contenteditable="true"><br></p>
+
+      <div class="body-text" contenteditable="true">
+        <p class="font-claude-response-body break-words whitespace-normal">When we arrived to the next stop we where being watched.</p><p class="font-claude-response-body break-words whitespace-normal">An NYPD officer is already standing at the front Brainers truck, ticket in hand, writing it up. Double parked. Hazards on. Doesn't matter. Right next to a bus stop ad for The Bear a show about the chaos of feeding people.</p><p class="font-claude-response-body break-words whitespace-normal">Brainer had already told me how he felt about it.</p><p class="font-claude-response-body break-words whitespace-normal"><em>"It's like they're doing their job, we're doing ours so who's right?"</em></p><p>
+
+
+
+</p><p class="font-claude-response-body break-words whitespace-normal">Nobody answers that question. The ticket gets written. The delivery still has to happen. And somewhere inside that store, a shelf is waiting to be stocked.</p>
+      </div>
+    </div><div class="timestamp-block">
+      <div class="timestamp-label" contenteditable="true">Korea town. 9:46 AM</div>
+      <div class="timestamp-title" contenteditable="true">Find your zen</div>
+
+      <div class="photo-slot" onclick="triggerUpload(this)">
+        <img src="images/photo_11.jpg" alt="" class="loaded" style="width: 640px; height: auto; left: 0px; top: 0px;">
+        <div class="slot-hint" style="display: none;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>Add photo</span>
+        </div>
+        <div class="drag-hint">drag to reposition</div>
+        <input type="file" accept="image/*" onchange="loadPhoto(this)" onclick="event.stopPropagation()">
+      </div>
+      <p class="photo-caption" contenteditable="true"><br></p>
+
+      <div class="body-text" contenteditable="true">
+        <p class="font-claude-response-body break-words whitespace-normal">The back of truck 6448 reads "Find Your Zen Moment."</p><p class="font-claude-response-body break-words whitespace-normal">Brainer is bent over the lift gate in the middle of traffic, sandwiched between a van and a Tesla, locking it down before the next stop. No zen. No moment. Just the job.</p><p class="font-claude-response-body break-words whitespace-normal">I asked him once how he deals with it all&nbsp; the early mornings, the city treating him like he's invisible.</p><p class="font-claude-response-body break-words whitespace-normal"><em>"Sometimes that's what I like,"</em> he said. <em>"I like being alone."</em></p><p class="font-claude-response-body break-words whitespace-normal">Then after a pause</p><p class="font-claude-response-body break-words whitespace-normal"><em>"Being alone sometimes in those moments is not good. Sometimes you get in your head too much."</em></p><p>
+
+
+
+
+
+</p><p class="font-claude-response-body break-words whitespace-normal">The lift gate clicks shut. Traffic moves. Nobody notices.</p>
+      </div>
+    </div><div class="timestamp-block">
+      <div class="timestamp-label" contenteditable="true">Jack's Market. 10:15 AM</div>
+      <div class="timestamp-title" contenteditable="true"><br></div>
+
+      <div class="photo-slot" onclick="triggerUpload(this)">
+        <img src="images/photo_12.jpg" alt="" class="loaded" style="width: 640px; height: auto; left: 0px; top: 0px;">
+        <div class="slot-hint" style="display: none;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>Add photo</span>
+        </div>
+        <div class="drag-hint">drag to reposition</div>
+        <input type="file" accept="image/*" onchange="loadPhoto(this)" onclick="event.stopPropagation()">
+      </div>
+      <p class="photo-caption" contenteditable="true"><br></p>
+
+      <div class="body-text" contenteditable="true">
+        <p class="font-claude-response-body break-words whitespace-normal">This side of the store, nobody sees.</p><p class="font-claude-response-body break-words whitespace-normal">Just a concrete loading corridor, garbage bins, a mop bucket, and a UV bug light overhead. Brainer pushes through the double doors like he's done it a thousand times because he has.</p><p>
+
+</p><p class="font-claude-response-body break-words whitespace-normal">The front of the store is bright lights and organic produce and people with tote bags.&nbsp;</p>
+      </div>
+    </div><div class="timestamp-block">
+      <div class="timestamp-label" contenteditable="true">Jack's Market. 10:37 AM</div>
+      <div class="timestamp-title" contenteditable="true"><br></div>
+
+      <div class="photo-slot" onclick="triggerUpload(this)">
+        <img src="images/photo_13.jpg" alt="" class="loaded" style="width: 640px; height: auto; left: 0px; top: 0px;">
+        <div class="slot-hint" style="display: none;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>Add photo</span>
+        </div>
+        <div class="drag-hint">drag to reposition</div>
+        <input type="file" accept="image/*" onchange="loadPhoto(this)" onclick="event.stopPropagation()">
+      </div>
+      <p class="photo-caption" contenteditable="true"><br></p>
+
+      <div class="body-text" contenteditable="true">
+        <p>
+<p class="font-claude-response-body break-words whitespace-normal"></p></p><p class="font-claude-response-body break-words whitespace-normal">The store manager is leaning over the boxes, pointing at the invoice. He's saying they didn't order this much.&nbsp;</p><p class="font-claude-response-body break-words whitespace-normal">Brainer is standing his ground, load sheet in hand, not raising his voice, not backing down.&nbsp;</p><p class="font-claude-response-body break-words whitespace-normal">He can't leave without the signature. He can't take the product back. And the manager isn't paying for something he says he didn't order.</p><p class="font-claude-response-body break-words whitespace-normal">This happens all the time. A miscommunication between whoever placed the order and whoever's receiving it and Brainer is stuck in the middle of it, on the clock, with the truck double parked outside and the next stop waiting.</p>
+      </div>
+    </div><div class="timestamp-block">
+      <div class="timestamp-label" contenteditable="true">midtown.10:52 AM</div>
+      <div class="timestamp-title" contenteditable="true"><br></div>
+
+      <div class="photo-slot" onclick="triggerUpload(this)">
+        <img src="images/photo_14.jpg" alt="" class="loaded" style="width: 640px; height: auto; left: 0px; top: 0px;">
+        <div class="slot-hint" style="display: none;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>Add photo</span>
+        </div>
+        <div class="drag-hint">drag to reposition</div>
+        <input type="file" accept="image/*" onchange="loadPhoto(this)" onclick="event.stopPropagation()">
+      </div>
+      <p class="photo-caption" contenteditable="true">Add a caption here...</p>
+
+      <div class="body-text" contenteditable="true"><p class="font-claude-response-body break-words whitespace-normal">Brainer is rolling back to the truck down one of the most expensive streets in the world.</p><p class="font-claude-response-body break-words whitespace-normal">He still had stops left.</p><p class="font-claude-response-body break-words whitespace-normal"><em>"I go every day. Different places. That's probably what makes it more interesting. Difficult too. Because you go somewhere different that you don't know."</em></p><p class="font-claude-response-body break-words whitespace-normal"><em>"But that's why it's so tiring. People say, oh, you just drive. Nah."</em></p><p class="font-claude-response-body break-words whitespace-normal">He disappears around the corner. Truck 6448 pulls back into traffic.</p>
+      </div>
+    </div></div>
+
+  <!-- ADD TIMESTAMP BUTTON -->
+  <button class="add-block-btn" onclick="addTimestamp()">+ Add Next Timestamp</button>
+
+  <!-- CONCLUSION -->
+  <div class="divider"><span contenteditable="true">Final Thoughts</span></div>
+
+  <section style="margin-bottom: 80px;">
+    <div class="body-text" contenteditable="true">
+      <p dir="ltr" style="line-height:1.38;margin-top:0pt;margin-bottom:18pt;"><span style="font-size:13pt;font-family:&#39;Playfair Display&#39;,serif;color:#f2ede6;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">By the time we headed back to the warehouse the city was in full go mode. It nice out and all walks of life were out.&nbsp;</span></p><p dir="ltr" style="line-height:1.38;margin-top:0pt;margin-bottom:18pt;"><span style="font-size:13pt;font-family:&#39;Playfair Display&#39;,serif;color:#f2ede6;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">New york city runs on people like brainer. The shelves don't get stocked on their own; the bodebodegas don't open themselves up. But the fines restrictions and arguments make these jobs the city depends on so difficult.</span></p><p dir="ltr" style="line-height:1.38;margin-top:0pt;margin-bottom:18pt;"><span style="font-size:13pt;font-family:&#39;Playfair Display&#39;,serif;color:#f2ede6;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">What was so surprising was Brainer's attitude about all of it.&nbsp;</span></p><p dir="ltr" style="line-height:1.38;margin-top:0pt;margin-bottom:18pt;"><span style="font-size:13pt;font-family:&#39;Playfair Display&#39;,serif;color:#f2ede6;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">Near the end of the day Brainer looked at me and said</span></p><p dir="ltr" style="line-height:1.38;margin-top:0pt;margin-bottom:18pt;"><span style="font-size:13pt;font-family:&#39;Playfair Display&#39;,serif;color:#f2ede6;background-color:transparent;font-weight:400;font-style:italic;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">"I'm actually enjoying having you around. It's cool."</span></p><p dir="ltr" style="line-height:1.38;margin-top:0pt;margin-bottom:18pt;"><span style="font-size:13pt;font-family:&#39;Playfair Display&#39;,serif;color:#f2ede6;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">This is his life. Every week. Six days a week.</span></p><p><span id="docs-internal-guid-6597b6f6-7fff-0fba-fbbb-ef73ffaf9002"></span></p><p dir="ltr" style="line-height:1.38;margin-top:0pt;margin-bottom:18pt;"><span style="font-size:13pt;font-family:&#39;Playfair Display&#39;,serif;color:#f2ede6;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">Now you know it too.</span></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Double Parked &nbsp;·&nbsp; A Story About NYC Delivery Drivers
+</footer>
+
+<script>
+  // Hero photo
+  function loadHeroPhoto(input) {
+    if (!input.files || !input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = document.getElementById('heroImg');
+      img.src = e.target.result;
+      img.style.display = 'block';
+      document.getElementById('uploadHint').style.display = 'none';
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+
+  // Inline photo slots
+  function triggerUpload(slot) {
+    // only trigger upload if no image loaded yet
+    if (!slot.querySelector('img.loaded')) {
+      slot.querySelector('input[type="file"]').click();
+    }
+  }
+
+  function loadPhoto(input) {
+    if (!input.files || !input.files[0]) return;
+    const slot = input.closest('.photo-slot');
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = slot.querySelector('img');
+      img.src = e.target.result;
+
+      // Once image loads, size it to fill slot height (good for portrait iPhone shots)
+      img.onload = () => {
+        const slotH = slot.offsetHeight;
+        const slotW = slot.offsetWidth;
+        const imgRatio = img.naturalWidth / img.naturalHeight;
+        const slotRatio = slotW / slotH;
+
+        if (imgRatio < slotRatio) {
+          // portrait — fit to width
+          img.style.width = slotW + 'px';
+          img.style.height = 'auto';
+        } else {
+          // landscape — fit to height
+          img.style.height = slotH + 'px';
+          img.style.width = 'auto';
+        }
+
+        // Center it
+        const displayW = img.offsetWidth || slotW;
+        const displayH = img.offsetHeight || slotH;
+        img.style.left = ((slotW - displayW) / 2) + 'px';
+        img.style.top = ((slotH - displayH) / 2) + 'px';
+
+        img.classList.add('loaded');
+        slot.querySelector('.slot-hint').style.display = 'none';
+        slot.onclick = null; // disable upload click once image loaded
+        makeDraggable(img, slot);
+      };
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+
+  function makeDraggable(img, slot) {
+    let isDragging = false;
+    let startX, startY, startLeft, startTop;
+
+    img.addEventListener('mousedown', e => {
+      e.preventDefault();
+      isDragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      startLeft = parseInt(img.style.left) || 0;
+      startTop = parseInt(img.style.top) || 0;
+      img.classList.add('dragging');
+    });
+
+    document.addEventListener('mousemove', e => {
+      if (!isDragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+
+      const slotW = slot.offsetWidth;
+      const slotH = slot.offsetHeight;
+      const imgW = img.offsetWidth;
+      const imgH = img.offsetHeight;
+
+      // Clamp so image always covers the slot
+      const minLeft = Math.min(0, slotW - imgW);
+      const maxLeft = Math.max(0, slotW - imgW);
+      const minTop = Math.min(0, slotH - imgH);
+      const maxTop = Math.max(0, slotH - imgH);
+
+      const newLeft = Math.min(Math.max(startLeft + dx, minLeft), maxLeft);
+      const newTop = Math.min(Math.max(startTop + dy, minTop), maxTop);
+
+      img.style.left = newLeft + 'px';
+      img.style.top = newTop + 'px';
+    });
+
+    document.addEventListener('mouseup', () => {
+      if (isDragging) {
+        isDragging = false;
+        img.classList.remove('dragging');
+      }
+    });
+
+    // Touch support for mobile
+    img.addEventListener('touchstart', e => {
+      const t = e.touches[0];
+      isDragging = true;
+      startX = t.clientX;
+      startY = t.clientY;
+      startLeft = parseInt(img.style.left) || 0;
+      startTop = parseInt(img.style.top) || 0;
+    });
+
+    img.addEventListener('touchmove', e => {
+      if (!isDragging) return;
+      e.preventDefault();
+      const t = e.touches[0];
+      const dx = t.clientX - startX;
+      const dy = t.clientY - startY;
+      const slotW = slot.offsetWidth;
+      const slotH = slot.offsetHeight;
+      const imgW = img.offsetWidth;
+      const imgH = img.offsetHeight;
+      const minLeft = Math.min(0, slotW - imgW);
+      const maxLeft = Math.max(0, slotW - imgW);
+      const minTop = Math.min(0, slotH - imgH);
+      const maxTop = Math.max(0, slotH - imgH);
+      img.style.left = Math.min(Math.max(startLeft + dx, minLeft), maxLeft) + 'px';
+      img.style.top = Math.min(Math.max(startTop + dy, minTop), maxTop) + 'px';
+    }, { passive: false });
+
+    img.addEventListener('touchend', () => { isDragging = false; });
+  }
+
+  // Add new timestamp block
+  let tsCount = 3;
+  function addTimestamp() {
+    const container = document.getElementById('timestamps-container');
+    const block = document.createElement('div');
+    block.className = 'timestamp-block';
+    block.innerHTML = `
+      <div class="timestamp-label" contenteditable="true">0:00 AM</div>
+      <div class="timestamp-title" contenteditable="true">Click to add a title...</div>
+
+      <div class="photo-slot" onclick="triggerUpload(this)">
+        <img src="" alt="">
+        <div class="slot-hint">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <span>Add photo</span>
+        </div>
+        <div class="drag-hint">drag to reposition</div>
+        <input type="file" accept="image/*" onchange="loadPhoto(this)" onclick="event.stopPropagation()">
+      </div>
+      <p class="photo-caption" contenteditable="true">Add a caption here...</p>
+
+      <div class="body-text" contenteditable="true">
+        <p>Write your scene here. Describe what you see, hear, smell. What is Brainer doing? What's happening on the street?</p>
+      </div>
+    `;
+    container.appendChild(block);
+    block.querySelector('.timestamp-label').focus();
+    tsCount++;
+  }
+
+  // ============ AUTO-SAVE SYSTEM ============
+
+  // Save button UI
+  const saveBtn = document.createElement('div');
+  saveBtn.id = 'save-btn';
+  saveBtn.innerHTML = `
+    <button onclick="downloadFile()" title="Download a saved copy">
+      ⬇ Save File
+    </button>
+    <span id="save-status">Auto-saving...</span>
+  `;
+  saveBtn.style.cssText = `
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  `;
+  saveBtn.querySelector('button').style.cssText = `
+    background: #f5c518;
+    color: #0a0a0a;
+    border: none;
+    padding: 10px 18px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+  `;
+  document.getElementById('save-status').style.cssText = `
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    color: #444;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  `;
+  document.body.appendChild(saveBtn);
+
+  // Auto-save to localStorage every 3 seconds if changes detected
+  let lastSaved = '';
+  let saveTimer = null;
+
+  function getPageContent() {
+    return document.body.innerHTML;
+  }
+
+  function autoSave() {
+    const content = getPageContent();
+    if (content !== lastSaved) {
+      try {
+        localStorage.setItem('double_parked_autosave', content);
+        localStorage.setItem('double_parked_timestamp', new Date().toLocaleTimeString());
+        lastSaved = content;
+        const status = document.getElementById('save-status');
+        if (status) {
+          status.textContent = 'Saved ' + new Date().toLocaleTimeString();
+          status.style.color = '#4caf50';
+          setTimeout(() => { status.style.color = '#444'; }, 2000);
+        }
+      } catch(e) {
+        // localStorage full (images take up space)
+        document.getElementById('save-status').textContent = 'Use ⬇ Save File to save';
+      }
+    }
+  }
+
+  // Restore from localStorage on load
+  window.addEventListener('load', () => {
+    const saved = localStorage.getItem('double_parked_autosave');
+    const savedTime = localStorage.getItem('double_parked_timestamp');
+    if (saved && saved.length > 1000) {
+      // Only restore if it looks like real content
+      const restore = confirm('Found auto-saved work from ' + savedTime + '. Restore it?');
+      if (restore) {
+        document.body.innerHTML = saved;
+      }
+    }
+    // Start auto-save interval
+    setInterval(autoSave, 3000);
+  });
+
+  // Also save on any input/keyup/change
+  document.addEventListener('input', () => {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(autoSave, 1000);
+  });
+
+  document.addEventListener('keyup', () => {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(autoSave, 1000);
+  });
+
+  // Download full HTML file
+  function downloadFile() {
+    const html = `<!DOCTYPE html>\n<html lang="en">\n` + document.documentElement.innerHTML + `\n</html>`;
+    const blob = new Blob([html], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'double_parked_' + new Date().toISOString().slice(0,10) + '.html';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    document.getElementById('save-status').textContent = 'File downloaded!';
+    setTimeout(() => {
+      document.getElementById('save-status').textContent = '';
+    }, 3000);
+  }
+</script>
+
+
+</body></html>
